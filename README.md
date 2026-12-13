@@ -1,79 +1,44 @@
 # Decrease-and-Conquer & Divide-and-Conquer
 
-Media pembelajaran interaktif berbahasa Indonesia tentang **Strategi Desain Algoritma Berbasis Pengurangan dan Pemecahan Masalah secara Rekursif**.
+Website pembelajaran interaktif tentang dua strategi desain algoritma dengan penjelasan singkat dan simulasi studi kasus dunia kerja.
 
-## Tujuan pembelajaran
-- Menjelaskan strategi desain algoritma.
-- Membedakan Decrease-and-Conquer dan Divide-and-Conquer.
-- Mengidentifikasi base case dan recursive case.
-- Memahami Binary Search, faktorial, dan Merge Sort.
-- Menganalisis kompleksitas waktu Big-O.
-- Menghubungkan strategi algoritma dengan kebutuhan dunia kerja.
+## Materi singkat
+- **Decrease-and-Conquer:** menyelesaikan satu masalah yang lebih kecil, lalu melanjutkan dari hasilnya.
+- **Divide-and-Conquer:** membagi masalah menjadi beberapa bagian, menyelesaikan setiap bagian, lalu menggabungkan hasilnya.
+- **Rekursi:** fungsi menyelesaikan masalah dengan memanggil dirinya sendiri pada masalah yang lebih kecil.
+- **Base case:** kondisi berhenti dalam rekursi.
 
-## Studi kasus dunia kerja
+## Lab animasi: pilih studi kasus dunia kerja
 
-### 1. Decrease-and-Conquer: pencarian spare part di gudang
-**Situasi:** Perusahaan manufaktur menyimpan ribuan suku cadang. Petugas perlu menemukan SKU tertentu, misalnya BR-2048, untuk memenuhi permintaan teknisi.
+### 1. Gudang manufaktur — mencari spare part
+Teknisi meminta kode barang BR-2048. Petugas gudang mencari kode tersebut pada daftar SKU yang sudah diurutkan. Simulasi menggunakan **Binary Search**: periksa kode tengah, lalu lanjutkan hanya ke bagian kiri atau kanan yang masih mungkin berisi target.
 
-**Penerapan:** Daftar SKU disimpan dalam urutan terurut. Binary Search memeriksa elemen tengah, lalu meneruskan pencarian hanya pada bagian kiri atau kanan yang mungkin berisi kode target. Proses berhenti saat kode ditemukan atau rentang pencarian kosong.
+- Strategi: Decrease-and-Conquer.
+- Manfaat: membantu menemukan kode dan informasi lokasi stok dengan lebih sedikit perbandingan.
+- Syarat: data harus sudah terurut.
 
-**Manfaat:** Mengurangi jumlah perbandingan dan membantu petugas menemukan lokasi serta stok barang lebih cepat. Binary Search membutuhkan data terurut dan akses indeks yang sesuai.
+### 2. E-commerce — mengurutkan pesanan
+Tim operasional perlu mengurutkan waktu pesanan agar dapat memantau antrean dan membuat laporan. Simulasi menggunakan **Merge Sort**: bagi daftar menjadi dua, pecah sampai bagian kecil, lalu gabungkan kembali dalam urutan waktu.
 
-**Contoh data simulasi:**
-`[AA-100, AB-220, BC-310, BR-2048, CD-410, DE-500, EF-610, FG-720]`
+- Strategi: Divide-and-Conquer.
+- Manfaat: membantu mengurutkan kumpulan transaksi secara efisien.
 
-### 2. Divide-and-Conquer: pengurutan transaksi e-commerce
-**Situasi:** Tim operasional perlu mengurutkan ribuan transaksi pesanan harian berdasarkan timestamp untuk laporan dan pemantauan antrean.
+**Catatan:** nama barang, kode SKU, stok, dan waktu pesanan pada simulasi merupakan data ilustrasi untuk pembelajaran, bukan data perusahaan sungguhan.
 
-**Penerapan:** Merge Sort membagi daftar menjadi dua bagian, membagi kembali sampai setiap bagian berisi satu transaksi, lalu menggabungkan bagian-bagian tersebut dalam urutan waktu.
-
-**Manfaat:** Membantu menyusun data transaksi secara efisien dengan kompleksitas O(n log n). Timestamp perlu konsisten, termasuk zona waktu; nomor pesanan dapat menjadi kunci urutan kedua jika waktunya sama.
-
-> Kedua studi kasus adalah skenario ilustratif yang realistis untuk pembelajaran, bukan klaim data dari perusahaan tertentu.
-
-## Ringkasan konsep
-### Decrease-and-Conquer
-Menyelesaikan satu submasalah yang lebih kecil, lalu menggunakan hasilnya untuk menyelesaikan masalah awal.
-- Decrease by a constant: n menjadi n−1, contoh faktorial.
-- Decrease by a constant factor: n menjadi n/2, contoh Binary Search.
-- Variable-size decrease: ukuran berkurang dengan jumlah yang berubah, contoh algoritma Euclid untuk FPB.
-
-### Divide-and-Conquer
-Membagi masalah menjadi dua atau lebih submasalah, menyelesaikan masing-masing, lalu menggabungkan hasilnya.
-1. Divide: membagi masalah.
-2. Conquer: menyelesaikan setiap bagian.
-3. Combine: menggabungkan hasil.
-
-### Rekursi
-- Base case: kondisi berhenti yang dapat diselesaikan langsung.
-- Recursive case: langkah yang memanggil fungsi yang sama dengan masalah lebih kecil.
-- Setiap pemanggilan harus bergerak menuju base case.
+## Cara menggunakan lab
+1. Pilih salah satu studi kasus pada dropdown.
+2. Baca masalah dan tujuan pekerjaan.
+3. Klik **Mulai simulasi**.
+4. Klik **Langkah berikutnya** untuk melihat proses algoritma.
+5. Klik **Ulangi** untuk memulai kembali atau pilih studi kasus lain.
 
 ## Perbandingan
 | Aspek | Decrease-and-Conquer | Divide-and-Conquer |
 |---|---|---|
-| Submasalah yang diteruskan | Satu | Dua atau lebih |
-| Contoh kerja | Pencarian SKU gudang | Pengurutan transaksi |
+| Contoh kerja | Mencari spare part | Mengurutkan pesanan |
 | Algoritma | Binary Search | Merge Sort |
-| Kompleksitas | O(log n) untuk Binary Search | O(n log n) untuk Merge Sort |
-
-## Kompleksitas waktu umum
-| Algoritma | Strategi | Kompleksitas |
-|---|---|---|
-| Binary Search | Decrease-and-Conquer | O(log n) |
-| Faktorial rekursif | Decrease-and-Conquer | O(n) pemanggilan |
-| Merge Sort | Divide-and-Conquer | O(n log n) |
-| Quick Sort | Divide-and-Conquer | Rata-rata O(n log n), terburuk O(n²) |
-
-Big-O menggambarkan pertumbuhan jumlah operasi saat input bertambah, bukan waktu detik yang pasti.
-
-## Cara mencoba animasi
-1. Buka `index.html` melalui browser atau GitHub Pages.
-2. Pilih Binary Search, Faktorial, atau Merge Sort.
-3. Tentukan jumlah data/nilai input.
-4. Klik **Mulai**.
-5. Klik **Langkah berikutnya** untuk melihat proses.
-6. Klik **Reset** untuk mengulang simulasi.
+| Cara kerja | Meneruskan satu bagian pencarian | Membagi dan menggabungkan data |
+| Kompleksitas | O(log n) | O(n log n) |
 
 ## Teknologi
 HTML, CSS, dan JavaScript. Tidak memerlukan backend atau instalasi dependency.
