@@ -1,104 +1,107 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Decrease & Divide | Algorithm Studio</title>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strategi Desain Algoritma | Algorithm Studio</title>
 <style>
-:root{--bg:#f6f2fa;--paper:#fff;--ink:#251b35;--muted:#756b85;--purple:#7043a5;--deep:#332047;--lav:#eee6f7;--line:#e2d7ee}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e9ddf5,transparent 32%),var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:linear-gradient(125deg,#2e1d40,#694194 65%,#9670ba);color:#fff;text-align:center;padding:45px 18px}header small{letter-spacing:2px;color:#e3d4f3;font-weight:700}h1{font-size:clamp(30px,5vw,52px);margin:14px 0 10px}header p{max-width:830px;margin:auto;line-height:1.7;color:#eee5f6}main{max-width:1120px;margin:26px auto;padding:0 16px 50px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:23px;margin-bottom:18px;box-shadow:0 12px 32px #3c245010}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--purple);font-weight:800}.panel h2{font-size:21px;margin:8px 0}.muted{color:var(--muted);line-height:1.65}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.compare{padding:19px;border:1px solid var(--line);border-radius:15px;background:#fcfaff}.compare h3{margin:0 0 8px;color:var(--purple)}.pill{display:inline-block;background:var(--lav);color:var(--deep);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}label{display:block;font-size:12px;color:var(--purple);font-weight:800;margin-bottom:6px}select,input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:14px}button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.primary{background:var(--purple);color:#fff}.soft{background:var(--lav);color:var(--deep)}button:disabled{opacity:.45;cursor:not-allowed}.stage{background:linear-gradient(145deg,#2d203a,#49315f);border-radius:16px;padding:20px;color:white;min-height:260px}.stage small{color:#d9c7ed;letter-spacing:1px}.stage h3{margin:9px 0;font-size:22px}.stage p{color:#eee4f6;line-height:1.6}.tree{display:flex;flex-direction:column;align-items:center;gap:13px;min-height:210px;padding:18px 4px}.node{border:2px solid #b99bdd;background:#f4edfb;color:#39234f;padding:12px 17px;border-radius:12px;font-weight:850;min-width:125px;text-align:center;box-shadow:0 5px 14px #0002}.node.active{background:#ffedc7;border-color:#e8ba68}.node.done{background:#dff3e8;border-color:#78bd91}.children{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;width:100%}.children .node{min-width:82px}.arrow{color:#9a77bd;font-size:21px;font-weight:900}.status{background:#f5effa;padding:12px;border-radius:11px;color:#56436c;line-height:1.55;margin-top:12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#f6f1fa;border-radius:13px;padding:15px}.step b{display:block;color:var(--purple);margin-bottom:6px}.step span{font-size:13px;color:var(--muted);line-height:1.5}.table{width:100%;border-collapse:collapse;margin-top:12px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--purple);background:#faf7fd}.code{background:#2c2039;color:#f3eafb;border-radius:12px;padding:15px;overflow:auto;font:13px/1.7 ui-monospace,Consolas,monospace;white-space:pre}footer{text-align:center;color:var(--muted);font-size:12px;padding:5px 20px 30px}@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}.panel{padding:17px}.table th,.table td{padding:9px 6px;font-size:12px}}
-</style></head><body>
-<header><small>ALGORITHM DESIGN STRATEGIES • RECURSION</small><h1>DECREASE & DIVIDE</h1><p>Media pembelajaran interaktif tentang strategi desain algoritma berbasis pengurangan ukuran masalah dan pemecahan masalah menjadi submasalah secara rekursif.</p></header>
+:root{--bg:#f5f2f9;--paper:#fff;--ink:#282038;--muted:#766e83;--purple:#69449a;--purple2:#8b68b5;--lav:#eee7f6;--line:#e4dbea;--gold:#f3d99f;--green:#dff2e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#272039,#574078 60%,#8565a9);color:#fff;text-align:center;padding:32px 16px 27px}
+header h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(23px,4vw,38px);margin:0 0 9px;color:#f6efff}
+header p{margin:0;color:#e7dcef;line-height:1.55}
+main{max-width:1160px;margin:20px auto;padding:0 16px 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:sticky;top:0;z-index:5;background:#f5f2f9eF;padding:12px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.tab{background:#e8e1f0;color:#4b3a62;border:1px solid #ded3e9;padding:10px 14px;border-radius:9px;font-size:14px;font-weight:750}
+.tab.active{background:var(--purple);color:white;box-shadow:0 4px 12px #69449a33}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:22px;margin:18px 0;box-shadow:0 8px 25px #3320470b}
+.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--purple);font-weight:850}.panel h2{font-size:23px;margin:8px 0}.panel h3{font-size:17px;margin:16px 0 7px;color:var(--purple)}
+.muted{color:var(--muted);line-height:1.65}.pill{display:inline-block;background:var(--lav);color:#4a3264;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#fcfaff;border:1px solid var(--line);border-radius:13px;padding:16px}.card h3{margin:0 0 7px}
+.casebox{background:#f7f3fb;border-left:4px solid var(--purple2);padding:15px;border-radius:9px;line-height:1.6}
+.lab{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:16px}
+.controls{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:13px 0}
+label{display:block;font-size:11px;color:var(--purple);font-weight:850;margin-bottom:5px}
+select,input{padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-size:14px}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:800}
+.primary{background:var(--purple);color:white}.soft{background:var(--lav);color:#49345f}.soft:disabled{opacity:.4;cursor:not-allowed}
+.stage{background:linear-gradient(145deg,#2c213b,#4d3765);color:white;border-radius:13px;padding:18px;min-height:190px}.stage small{color:#d7c7e8;letter-spacing:1px}.stage h3{color:white;margin:8px 0}.stage p{color:#eee7f5;line-height:1.6;margin:6px 0}
+.visual{background:#fbf9fd;border:1px solid var(--line);border-radius:13px;min-height:190px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:auto}
+.node{background:#f0e8f8;border:2px solid #b99bd2;border-radius:9px;padding:10px 12px;font-weight:800;text-align:center;color:#443055}
+.node.active{background:#fff0ca;border-color:#d4a64e}.node.done{background:#e0f3e7;border-color:#76b68c}
+.nodes{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.arrow{color:#9874b7;font-size:19px;font-weight:900}
+.status{margin-top:10px;background:#f0eaf6;color:#554268;padding:10px 12px;border-radius:9px;font-size:13px;line-height:1.5}
+.table{border-collapse:collapse;width:100%;margin-top:10px}.table td,.table th{border-bottom:1px solid var(--line);padding:10px;text-align:left;font-size:13px}.table th{color:var(--purple);background:#faf7fc}
+.code{white-space:pre-wrap;background:#30253e;color:#f5effa;border-radius:10px;padding:13px;font:13px/1.65 Consolas,monospace;overflow:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{padding:13px;background:#f6f1fa;border-radius:10px}.step b{display:block;color:var(--purple);margin-bottom:5px}.step span{font-size:13px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px}
+[hidden]{display:none!important}
+@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}.panel{padding:16px}.tab{font-size:12px;padding:9px 10px}.stage{min-height:160px}}
+</style></head>
+<body>
+<header><h1>Strategi Desain Algoritma Berbasis Pengurangan dan Pemecahan Masalah secara Rekursif</h1><p>Pelajari konsep melalui contoh sederhana dan simulasi masalah di dunia kerja.</p></header>
 <main>
-<section class="panel"><div class="eyebrow">01 / KONSEP DASAR</div><h2>Dua strategi, satu ide utama: menyederhanakan masalah</h2><p class="muted">Keduanya menggunakan pendekatan rekursif, tetapi berbeda dalam cara membentuk submasalah.</p><div class="grid"><div class="compare"><span class="pill">DECREASE-AND-CONQUER</span><h3>Kurangi ukuran masalah</h3><p class="muted">Selesaikan satu submasalah yang lebih kecil, lalu gunakan hasilnya untuk menyelesaikan masalah awal.</p><b>Ukuran: n → n−1 atau n/c</b><p class="muted">Contoh: Insertion Sort, Binary Search, menghitung faktorial.</p></div><div class="compare"><span class="pill">DIVIDE-AND-CONQUER</span><h3>Bagi menjadi beberapa bagian</h3><p class="muted">Pecah masalah menjadi dua atau lebih submasalah, selesaikan masing-masing secara rekursif, lalu gabungkan hasilnya.</p><b>Ukuran: n → beberapa bagian</b><p class="muted">Contoh: Merge Sort, Quick Sort.</p></div></div></section>
-<section class="panel"><div class="eyebrow">02 / LAB ANIMASI STUDI KASUS DUNIA KERJA</div><h2>Coba selesaikan masalah perusahaan</h2><p class="muted">Pilih salah satu situasi kerja di bawah. Baca masalahnya, lalu jalankan animasi untuk melihat bagaimana algoritma membantu menyelesaikannya.</p>
-<div class="controls"><div><label for="caseStudy">PILIH STUDI KASUS</label><select id="caseStudy"><option value="warehouse">Gudang manufaktur — mencari spare part</option><option value="orders">E-commerce — mengurutkan pesanan</option></select></div><button class="primary" id="start">▶ Mulai simulasi</button><button class="soft" id="next">Langkah berikutnya →</button><button class="soft" id="reset">↻ Ulangi</button></div>
-<div class="compare" id="caseInfo"><span class="pill">DECREASE-AND-CONQUER · BINARY SEARCH</span><h3>Kasus: mencari spare part di gudang</h3><p class="muted">Teknisi meminta bearing berkode BR-2048. Petugas gudang memiliki daftar kode barang yang sudah diurutkan dan harus menemukan kode tersebut dengan cepat.</p><p><b>Tujuan:</b> menemukan kode barang dan mengetahui lokasi penyimpanannya.</p></div>
-<div class="grid" style="margin-top:14px"><div class="stage"><small>MASALAH DI TEMPAT KERJA</small><h3 id="stageTitle">Siap memulai</h3><p id="stageText">Tekan Mulai simulasi untuk melihat proses penyelesaian kasus.</p><div class="status" id="status">Status: menunggu simulasi.</div></div><div class="compare"><span class="pill">ANIMASI LANGKAH ALGORITMA</span><div class="tree" id="tree"><div class="node">Daftar data perusahaan</div><div class="arrow">↓</div><div class="node">Proses algoritma</div></div></div></div>
-</section>
-<section class="panel"><div class="eyebrow">03 / RINCIAN LANGKAH</div><h2>Bagaimana proses rekursif berjalan?</h2><div class="steps"><div class="step"><b>1. Base case</b><span>Kondisi berhenti ketika masalah sudah cukup kecil dan dapat diselesaikan langsung.</span></div><div class="step"><b>2. Recursive case</b><span>Masalah dikurangi ukurannya atau dibagi menjadi beberapa submasalah yang lebih kecil.</span></div><div class="step"><b>3. Penyelesaian</b><span>Hasil submasalah digunakan untuk membentuk jawaban masalah awal.</span></div></div></section>
-<section class="panel"><div class="eyebrow">04 / PERBANDINGAN</div><h2>Perbedaan karakteristik</h2><table class="table"><thead><tr><th>Aspek</th><th>Decrease-and-Conquer</th><th>Divide-and-Conquer</th></tr></thead><tbody><tr><td>Jumlah submasalah</td><td>Satu</td><td>Dua atau lebih</td></tr><tr><td>Strategi</td><td>Mengurangi ukuran input</td><td>Membagi input menjadi bagian</td></tr><tr><td>Penggabungan</td><td>Biasanya sederhana</td><td>Hasil submasalah digabungkan</td></tr><tr><td>Contoh</td><td>Binary Search, Insertion Sort</td><td>Merge Sort, Quick Sort</td></tr></tbody></table></section>
-<section class="panel"><div class="eyebrow">05 / PSEUDOCODE</div><h2>Gambaran implementasi rekursif</h2><div class="grid"><div><h3>Binary Search</h3><div class="code">binarySearch(A, low, high, x):
-  if low > high: return NOT_FOUND
-  mid = (low + high) / 2
-  if A[mid] == x: return mid
-  if x < A[mid]:
-    return binarySearch(A, low, mid-1, x)
-  return binarySearch(A, mid+1, high, x)</div><p class="muted">Memilih satu setengah bagian untuk langkah berikutnya.</p></div><div><h3>Merge Sort</h3><div class="code">mergeSort(A):
-  if length(A) <= 1: return A
-  left, right = split(A)
-  left = mergeSort(left)
-  right = mergeSort(right)
-  return merge(left, right)</div><p class="muted">Membagi data, mengurutkan tiap bagian, lalu menggabungkannya.</p></div></div></section>
-<section class="panel"><div class="eyebrow">06 / KOMPLEKSITAS</div><h2>Perbandingan kompleksitas waktu</h2><table class="table"><thead><tr><th>Algoritma</th><th>Strategi</th><th>Kompleksitas umum</th></tr></thead><tbody><tr><td>Binary Search</td><td>Decrease-and-Conquer</td><td>O(log n)</td></tr><tr><td>Faktorial rekursif</td><td>Decrease-and-Conquer</td><td>O(n)</td></tr><tr><td>Merge Sort</td><td>Divide-and-Conquer</td><td>O(n log n)</td></tr><tr><td>Quick Sort</td><td>Divide-and-Conquer</td><td>Rata-rata O(n log n), terburuk O(n²)</td></tr></tbody></table><p class="muted">Kompleksitas bergantung pada algoritma dan cara masalah dibagi. Rekursi tidak otomatis lebih cepat.</p></section>
-
-
-
-
-
-
-
-
-
-
-
-<section class="panel"><div class="eyebrow">10 / KESIMPULAN</div><h2>Kapan menggunakan masing-masing strategi?</h2><p class="muted">Gunakan Decrease-and-Conquer ketika satu versi lebih kecil dari masalah sudah cukup untuk membangun jawaban. Gunakan Divide-and-Conquer ketika masalah dapat dipecah menjadi beberapa bagian yang diselesaikan terpisah dan hasilnya dapat digabungkan. Keduanya merupakan strategi penting dalam desain algoritma rekursif.</p></section>
-
-
-</main><footer>ALGORITHM DESIGN STRATEGIES • DECREASE-AND-CONQUER & DIVIDE-AND-CONQUER</footer>
+<nav class="tabs" aria-label="Menu materi">
+<button class="tab active" data-tab="divide">Divide and Conquer</button>
+<button class="tab" data-tab="decrease">Decrease and Conquer</button>
+<button class="tab" data-tab="merge">Merge Sort</button>
+<button class="tab" data-tab="hull">Convex Hull</button>
+<button class="tab" data-tab="closest">Closest Pair</button>
+<button class="tab" data-tab="euclid">Algoritma Euclid</button>
+</nav>
+<div id="content"></div>
+<footer>ALGORITHM DESIGN STRATEGIES · MEDIA PEMBELAJARAN INTERAKTIF</footer>
+</main>
 <script>
-const $=id=>document.getElementById(id);
-let frames=[],idx=0;
-function add(title,description,visual,status){frames.push({title,description,visual,status})}
-function buildWarehouse(){
- const items=['AA-100','AB-220','BC-310','BR-2048','CD-410','DE-500','EF-610','FG-720'];
- const target='BR-2048';let low=0,high=items.length-1;
- add('Permintaan spare part masuk','Teknisi membutuhkan bearing dengan kode BR-2048. Daftar SKU di gudang sudah diurutkan.','<div class="node active">Permintaan: BR-2048</div><div class="arrow">↓</div><div class="node">'+items.join(' · ')+'</div>','Kasus dimulai: petugas perlu menemukan kode barang.');
- while(low<=high){
-  const mid=Math.floor((low+high)/2),value=items[mid];
-  add('Periksa kode tengah','Sistem memeriksa '+value+'. Kode yang dicari adalah '+target+'.','<div class="node">'+items.slice(0,low).join(' · ')+'</div><div class="node active">Tengah: '+value+'</div><div class="node">'+items.slice(high+1).join(' · ')+'</div>','Binary Search membandingkan kode di posisi tengah.');
-  if(value===target){
-   add('Spare part ditemukan','Kode '+target+' ditemukan. Contoh informasi stok: Rak B-04, tersedia 12 unit.','<div class="node done">BR-2048 ditemukan</div><div class="arrow">↓</div><div class="node done">Rak B-04 · Stok 12 unit</div>','Selesai: hasil pencarian dapat ditampilkan kepada petugas.');
-   break;
-  }
-  if(target<value) high=mid-1; else low=mid+1;
-  const remaining=items.slice(low,high+1);
-  add('Perkecil area pencarian','Kode '+value+' bukan yang dicari. Sistem membuang bagian yang tidak mungkin berisi BR-2048.','<div class="node done">Bagian yang dilewati</div><div class="arrow">↓</div><div class="node active">'+(remaining.join(' · ')||'Tidak ada data')+'</div>','Hanya satu bagian yang lebih kecil diteruskan.');
+const topics={
+divide:{title:"Divide and Conquer",tag:"STRATEGI MEMBAGI MASALAH",desc:"Divide and Conquer adalah cara menyelesaikan masalah besar dengan membaginya menjadi beberapa masalah kecil. Setiap bagian diselesaikan, lalu hasilnya digabungkan.",points:["Divide: bagi masalah menjadi bagian lebih kecil.","Conquer: selesaikan setiap bagian.","Combine: gabungkan hasil menjadi jawaban akhir."],caseTitle:"Membuat rekap penjualan beberapa cabang",caseText:"Manajer perusahaan ingin mengetahui total penjualan dari 8 cabang. Data dibagi menjadi kelompok kecil, setiap kelompok dijumlahkan, lalu hasilnya digabungkan.",work:"Contoh data penjualan (juta rupiah): 12, 8, 15, 10, 9, 11, 7, 13. Tim membagi data cabang menjadi dua kelompok, menghitung subtotal, lalu menjumlahkan kedua subtotal.",algo:"Divide and Conquer",complex:"Contoh pembagian rekursif: O(n) total pekerjaan untuk menjumlahkan seluruh nilai.",pseudo:"total(data):\n  jika data hanya 1 nilai: kembalikan nilai\n  bagi data menjadi kiri dan kanan\n  jumlahkan total(kiri) + total(kanan)",lab:"divide"},
+decrease:{title:"Decrease and Conquer",tag:"STRATEGI MENGURANGI MASALAH",desc:"Decrease and Conquer menyelesaikan masalah dengan memilih satu bagian yang lebih kecil. Proses dilanjutkan pada bagian tersebut sampai jawaban ditemukan.",points:["Kurangi ukuran masalah.","Lanjutkan hanya pada satu submasalah.","Berhenti saat jawaban ditemukan atau masalah sudah kosong."],caseTitle:"Mencari spare part di gudang manufaktur",caseText:"Teknisi meminta bearing berkode BR-2048. Petugas gudang mencari kode tersebut pada daftar inventaris yang sudah diurutkan.",work:"Sistem memeriksa kode di tengah daftar. Jika target lebih kecil, cari di kiri. Jika lebih besar, cari di kanan. Ulangi sampai kode ditemukan.",algo:"Binary Search",complex:"O(log n), jika daftar sudah terurut.",pseudo:"cari(data, target):\n  periksa elemen tengah\n  jika cocok: selesai\n  jika target lebih kecil: cari bagian kiri\n  jika target lebih besar: cari bagian kanan",lab:"warehouse"},
+merge:{title:"Merge Sort",tag:"ALGORITMA PENGURUTAN",desc:"Merge Sort adalah algoritma untuk mengurutkan data. Data dibagi menjadi bagian kecil sampai satu elemen, lalu digabungkan kembali dalam urutan yang benar.",points:["Bagi daftar menjadi dua bagian.","Urutkan setiap bagian secara rekursif.","Gabungkan dua bagian yang sudah terurut."],caseTitle:"Mengurutkan waktu pesanan e-commerce",caseText:"Tim operasional memiliki banyak pesanan yang masuk pada waktu berbeda. Mereka perlu mengurutkan waktu pesanan dari yang paling awal untuk memantau antrean.",work:"Daftar waktu dibagi menjadi kelompok kecil. Setiap kelompok diurutkan, kemudian digabungkan kembali dengan membandingkan waktu terdepan.",algo:"Merge Sort",complex:"O(n log n) untuk kasus terbaik, rata-rata, dan terburuk.",pseudo:"mergeSort(data):\n  jika panjang data <= 1: kembalikan data\n  bagi data menjadi kiri dan kanan\n  urutkan kiri dan kanan\n  gabungkan keduanya secara terurut",lab:"orders"},
+hull:{title:"Convex Hull",tag:"MEMBENTUK BATAS TERLUAR TITIK",desc:"Convex Hull mencari bentuk poligon paling kecil yang dapat membungkus semua titik. Bayangkan membuat pagar karet yang mengelilingi seluruh titik lokasi.",points:["Tentukan semua titik lokasi.","Cari titik-titik yang berada di batas paling luar.","Hubungkan titik batas menjadi sebuah poligon."],caseTitle:"Menentukan pagar area penyimpanan di gudang",caseText:"Perusahaan ingin memasang pagar yang mengelilingi beberapa titik fasilitas atau area penyimpanan. Pagar perlu mengikuti batas terluar agar seluruh titik berada di dalamnya.",work:"Setiap titik mewakili sudut area fasilitas. Algoritma mencari titik-titik paling luar dan menghubungkannya menjadi batas area.",algo:"Convex Hull (Monotonic Chain)",complex:"O(n log n) karena titik perlu diurutkan terlebih dahulu.",pseudo:"1. Urutkan titik berdasarkan koordinat x\n2. Bentuk batas bawah\n3. Bentuk batas atas\n4. Gabungkan menjadi convex hull",lab:"hull"},
+closest:{title:"Closest Pair",tag:"MENCARI DUA TITIK TERDEKAT",desc:"Closest Pair mencari dua titik yang memiliki jarak paling dekat di antara sekumpulan titik. Dengan Divide and Conquer, titik dibagi menjadi kelompok kiri dan kanan, lalu kandidat di sekitar garis tengah diperiksa.",points:["Bagi titik menjadi kelompok kiri dan kanan.","Cari pasangan terdekat pada masing-masing kelompok.","Periksa titik dekat garis tengah dan pilih jarak terkecil."],caseTitle:"Menentukan dua mesin yang paling berdekatan",caseText:"Tim maintenance ingin mengetahui dua mesin yang paling dekat agar teknisi dapat merencanakan inspeksi area secara efisien. Setiap mesin memiliki koordinat posisi di lantai pabrik.",work:"Sistem membagi posisi mesin menjadi sisi kiri dan kanan, mencari pasangan terdekat di tiap sisi, lalu memeriksa titik yang dekat garis pembagi.",algo:"Closest Pair (Divide and Conquer)",complex:"O(n log n) dengan implementasi Divide and Conquer yang tepat.",pseudo:"1. Urutkan titik berdasarkan posisi x\n2. Bagi menjadi kiri dan kanan\n3. Cari pasangan terdekat di tiap bagian\n4. Periksa titik dalam strip tengah",lab:"closest"},
+euclid:{title:"Algoritma Euclid",tag:"MENCARI FPB",desc:"Algoritma Euclid digunakan untuk mencari Faktor Persekutuan Terbesar (FPB) dari dua bilangan. Caranya adalah membagi bilangan besar dengan bilangan kecil, lalu mengulang menggunakan sisa pembagian.",points:["Bagi bilangan besar dengan bilangan kecil.","Ganti pasangan bilangan dengan pembagi dan sisanya.","Berhenti saat sisa pembagian nol. Pembagi terakhir adalah FPB."],caseTitle:"Memotong kabel menjadi bagian sama panjang",caseText:"Tim instalasi memiliki dua kabel sepanjang 84 meter dan 60 meter. Keduanya ingin dipotong menjadi bagian sama panjang terbesar tanpa sisa.",work:"Gunakan FPB dari 84 dan 60. Algoritma Euclid menghitung sisa pembagian berulang sampai sisanya nol. Panjang potongan terbesar adalah FPB tersebut.",algo:"Algoritma Euclid",complex:"O(log min(a,b)) untuk algoritma Euclid standar.",pseudo:"FPB(a,b):\n  selama b tidak sama dengan 0:\n    sisa = a mod b\n    a = b\n    b = sisa\n  kembalikan a",lab:"euclid"}
+};
+function sectionHTML(key){
+ const t=topics[key];
+ return '<section class="panel"><div class="eyebrow">'+t.tag+'</div><h2>'+t.title+'</h2><p class="muted">'+t.desc+'</p><div class="grid"><div class="card"><h3>Inti materi</h3><ol>'+t.points.map(x=>'<li class="muted">'+x+'</li>').join('')+'</ol></div><div class="card"><h3>Studi kasus dunia kerja</h3><b>'+t.caseTitle+'</b><p class="muted">'+t.caseText+'</p></div></div><div class="card" style="margin-top:14px"><h3>Contoh penerapan</h3><p class="muted">'+t.work+'</p><p><b>Algoritma:</b> '+t.algo+' &nbsp; <b>Kompleksitas:</b> '+t.complex+'</p><h3>Pseudocode sederhana</h3><div class="code">'+t.pseudo+'</div></div></section><section class="panel"><div class="eyebrow">LAB ANIMASI · STUDI KASUS</div><h2>Praktikkan: '+t.caseTitle+'</h2><p class="muted">Tekan Mulai Simulasi, lalu gunakan Langkah Berikutnya untuk melihat bagaimana algoritma menyelesaikan masalah kerja ini.</p><div class="lab"><div class="controls"><button class="primary" id="start">▶ Mulai Simulasi</button><button class="soft" id="next" disabled>Langkah Berikutnya →</button><button class="soft" id="reset">↻ Ulangi</button></div><div class="grid"><div class="stage"><small>PROSES PENYELESAIAN</small><h3 id="stageTitle">Siap memulai</h3><p id="stageText">Studi kasus: '+t.caseTitle+'. Klik Mulai Simulasi untuk melihat prosesnya.</p><div class="status" id="status">Status: menunggu simulasi.</div></div><div class="visual"><span class="pill">VISUALISASI LANGKAH</span><div id="visual"><div class="node">Masalah di tempat kerja</div><div class="arrow">↓</div><div class="node">Proses algoritma</div></div></div></div></div></section>';
+}
+function framesFor(key){
+ let f=[];const add=(a,b,c)=>f.push({a,b,c});
+ if(key==='warehouse'){
+  const a=['AA-100','AB-220','BC-310','BR-2048','CD-410','DE-500','EF-610','FG-720'];let l=0,h=7,target='BR-2048';
+  add('Permintaan masuk','Teknisi membutuhkan spare part BR-2048. Daftar kode inventaris sudah diurutkan.','<div class="node active">Cari: BR-2048</div><div class="nodes">'+a.map(x=>'<div class="node">'+x+'</div>').join('')+'</div>');
+  while(l<=h){let m=Math.floor((l+h)/2),v=a[m];add('Periksa kode tengah','Sistem memeriksa '+v+'. Bandingkan dengan kode yang dicari BR-2048.','<div class="nodes">'+a.slice(l,h+1).map((x,i)=>'<div class="node '+(i+l===m?'active':'')+'">'+x+'</div>').join('')+'</div>');if(v===target){add('Spare part ditemukan','Kode BR-2048 ditemukan. Contoh hasil: Rak B-04, stok 12 unit.','<div class="node done">BR-2048 ditemukan</div><div class="arrow">↓</div><div class="node done">Rak B-04 · 12 unit</div>');break}if(target<v)h=m-1;else l=m+1;add('Persempit pencarian','Bagian yang tidak mungkin berisi kode target dilewati. Pencarian dilanjutkan pada bagian yang tersisa.','<div class="node done">Bagian dilewati</div><div class="arrow">↓</div><div class="nodes">'+a.slice(l,h+1).map(x=>'<div class="node active">'+x+'</div>').join('')+'</div>')}
+ }else if(key==='orders'){
+  function sort(a){if(a.length<=1){add('Bagian terkecil','Satu waktu pesanan sudah dianggap terurut.','<div class="node done">'+a.join('')+'</div>');return a}let m=Math.ceil(a.length/2),l=a.slice(0,m),r=a.slice(m);add('Divide — bagi pesanan','Daftar waktu pesanan dibagi menjadi dua kelompok.','<div class="node active">'+a.join(' · ')+'</div><div class="arrow">↙　↘</div><div class="nodes"><div class="node">'+l.join(' · ')+'</div><div class="node">'+r.join(' · ')+'</div></div>');l=sort(l);r=sort(r);let o=[];while(l.length&&r.length)o.push(l[0]<=r[0]?l.shift():r.shift());o=o.concat(l,r);add('Combine — gabungkan','Gabungkan bagian yang sudah terurut.','<div class="node done">'+o.join(' → ')+'</div>');return o}
+  const sorted=sort(['10:15','09:05','11:20','08:45']);add('Pesanan siap diproses','Urutan waktu pesanan sudah benar dari yang paling awal.','<div class="node done">'+sorted.join(' → ')+'</div>');
+ }else if(key==='divide'){
+  function sum(a){if(a.length===1){add('Bagian terkecil','Nilai cabang '+a[0]+' siap dijumlahkan.','<div class="node done">'+a[0]+'</div>');return a[0]}let m=Math.floor(a.length/2),l=a.slice(0,m),r=a.slice(m);add('Divide — bagi cabang','Data penjualan dibagi menjadi dua kelompok.','<div class="node active">'+a.join(' + ')+'</div><div class="arrow">↙　↘</div><div class="nodes"><div class="node">'+l.join(', ')+'</div><div class="node">'+r.join(', ')+'</div></div>');let x=sum(l),y=sum(r);add('Combine — jumlahkan subtotal','Subtotal kelompok kiri '+x+' dan kelompok kanan '+y+' digabungkan.','<div class="nodes"><div class="node done">'+x+'</div><div class="node done">'+y+'</div></div><div class="arrow">↓</div><div class="node active">'+(x+y)+'</div>');return x+y}
+  const total=sum([12,8,15,10,9,11,7,13]);add('Total penjualan didapat','Total penjualan delapan cabang adalah Rp'+total+' juta.','<div class="node done">Rp'+total+' juta</div>');
+ }else if(key==='euclid'){
+  let a=84,b=60;add('Data kabel','Dua kabel memiliki panjang 84 meter dan 60 meter. Cari potongan sama panjang terbesar tanpa sisa.','<div class="nodes"><div class="node">84 meter</div><div class="node">60 meter</div></div>');while(b!==0){let q=Math.floor(a/b),r=a%b;add('Hitung sisa pembagian',a+' = '+q+' × '+b+' + '+r+'. Lanjutkan dengan pasangan '+b+' dan '+r+'.','<div class="nodes"><div class="node">'+a+'</div><div class="node">'+b+'</div></div><div class="arrow">sisa = '+r+'</div>');a=b;b=r}add('Panjang potongan terbesar','FPB adalah '+a+'. Kedua kabel dapat dipotong menjadi bagian sepanjang '+a+' meter.','<div class="node done">FPB = '+a+' meter</div><div class="arrow">↓</div><div class="node done">84/12 = 7 potong · 60/12 = 5 potong</div>');
+ }else if(key==='hull'){
+  const pts=[[1,2],[2,5],[3,1],[4,4],[5,2],[6,6],[7,3],[4,0]];
+  const svg=(hull=false)=>'<svg viewBox="0 0 300 190" width="100%" style="max-width:330px"><polyline points="'+(hull?'25,150 55,55 225,25 275,105 220,170 25,150':'')+'" fill="'+(hull?'#e9ddf5':'none')+'" fill-opacity=".65" stroke="#7043a5" stroke-width="3"/>'+pts.map((p,i)=>'<circle cx="'+(25+p[0]*32)+'" cy="'+(165-p[1]*23)+'" r="5" fill="'+(hull&&[0,1,5,6,7].includes(i)?'#d49d42':'#7043a5')+'"/><text x="'+(31+p[0]*32)+'" y="'+(161-p[1]*23)+'" font-size="9" fill="#49345f">'+String.fromCharCode(65+i)+'</text>').join('')+'</svg>';
+  add('Titik lokasi fasilitas','Setiap titik mewakili lokasi fasilitas di area gudang. Kita ingin membuat batas luar yang mencakup semuanya.',svg(false));add('Cari titik terluar','Algoritma mengurutkan titik dan menentukan titik yang berada pada sisi terluar.',svg(false));add('Bentuk Convex Hull','Hubungkan titik-titik batas untuk membentuk pagar terluar. Semua titik berada di dalam atau pada batas.',svg(true));add('Batas area selesai','Bentuk poligon ungu menunjukkan batas terluar lokasi fasilitas.',svg(true));
+ }else if(key==='closest'){
+  const pts=[['A',1,1],['B',2,5],['C',4,4],['D',5,4],['E',7,6],['F',8,1]];
+  const svg=(highlight=false)=>'<svg viewBox="0 0 300 190" width="100%" style="max-width:330px">'+pts.map(p=>'<circle cx="'+(25+p[1]*30)+'" cy="'+(165-p[2]*24)+'" r="6" fill="'+(highlight&&(p[0]==='C'||p[0]==='D')?'#d49d42':'#7043a5')+'"/><text x="'+(33+p[1]*30)+'" y="'+(161-p[2]*24)+'" font-size="11" fill="#49345f">'+p[0]+'</text>').join('')+(highlight?'<line x1="145" y1="69" x2="175" y2="69" stroke="#d49d42" stroke-width="4"/>':'')+'</svg>';
+  add('Posisi mesin','Setiap titik menunjukkan posisi satu mesin di lantai pabrik. Cari dua mesin dengan jarak paling dekat.',svg(false));add('Bagi area menjadi dua','Titik dibagi menjadi kelompok kiri dan kanan berdasarkan posisi x.',svg(false));add('Periksa kandidat terdekat','Setelah jarak terbaik tiap sisi diketahui, periksa titik di sekitar garis tengah. Pasangan C dan D berjarak 1 satuan.',svg(true));add('Pasangan terdekat ditemukan','Mesin C dan D adalah pasangan terdekat pada contoh ini. Tim maintenance dapat merencanakan inspeksi area yang berdekatan.', '<div class="node done">Mesin C ↔ Mesin D</div><div class="arrow">↓</div><div class="node done">Jarak = 1 satuan</div>'+svg(true));
  }
+ return f;
 }
-function buildOrders(){
- const data=['10:15','09:05','11:20','08:45','13:10','12:30','07:50','14:00'];
- add('Pesanan masuk','Tim e-commerce memiliki daftar waktu pesanan yang belum berurutan. Data perlu diurutkan untuk laporan dan pemantauan antrean.','<div class="node active">Pesanan: '+data.join(' · ')+'</div>','Kasus dimulai: semua waktu pesanan perlu diurutkan.');
- function sort(a){
-  if(a.length<=1){add('Bagian terkecil','Bagian ['+a.join(', ')+'] hanya berisi satu pesanan, sehingga sudah dianggap terurut.','<div class="node done">['+a.join(', ')+']</div>','Base case: satu data tidak perlu diurutkan lagi.');return a}
-  const mid=Math.ceil(a.length/2),left=a.slice(0,mid),right=a.slice(mid);
-  add('Divide — bagi pesanan','Daftar dibagi menjadi dua kelompok agar lebih mudah diolah.','<div class="node active">['+a.join(' · ')+']</div><div class="arrow">↙　↘</div><div class="children"><div class="node">'+left.join(' · ')+'</div><div class="node">'+right.join(' · ')+'</div></div>','Masalah besar dipecah menjadi dua submasalah.');
-  const l=sort(left),r=sort(right);let i=0,j=0,out=[];
-  while(i<l.length&&j<r.length)out.push(l[i]<=r[j]?l[i++]:r[j++]);
-  out=out.concat(l.slice(i),r.slice(j));
-  add('Combine — gabungkan hasil','Dua kelompok yang sudah terurut digabungkan menjadi ['+out.join(', ')+'].','<div class="children"><div class="node done">'+l.join(' · ')+'</div><div class="node done">'+r.join(' · ')+'</div></div><div class="arrow">↓</div><div class="node active">'+out.join(' · ')+'</div>','Hasil dari dua submasalah digabungkan.');
-  return out;
- }
- const sorted=sort(data);
- add('Laporan siap digunakan','Seluruh pesanan sudah tersusun dari waktu paling awal ke paling akhir.','<div class="node done">'+sorted.join(' → ')+'</div>','Selesai: data terurut siap digunakan tim operasional.');
+function initLab(key){
+ let frames=[],index=0;
+ const $=id=>document.getElementById(id);
+ function reset(){$('stageTitle').textContent='Siap memulai';$('stageText').textContent='Jalankan simulasi untuk melihat proses studi kasus.';$('visual').innerHTML='<div class="node">Masalah di tempat kerja</div><div class="arrow">↓</div><div class="node">Proses algoritma</div>';$('status').textContent='Status: menunggu simulasi.';$('next').disabled=true}
+ function render(){let x=frames[index];$('stageTitle').textContent=x.a;$('stageText').textContent=x.b;$('visual').innerHTML=x.c;$('status').textContent='Langkah '+(index+1)+' dari '+frames.length+'.';$('next').disabled=index>=frames.length-1}
+ $('start').onclick=()=>{frames=framesFor(key);index=0;render()};
+ $('next').onclick=()=>{if(index<frames.length-1){index++;render()}};
+ $('reset').onclick=reset;reset();
 }
-function render(){
- const f=frames[idx];if(!f)return;
- $('stageTitle').textContent=f.title;$('stageText').textContent=f.description;$('tree').innerHTML=f.visual;
- $('status').textContent='Langkah '+(idx+1)+' dari '+frames.length+' — '+f.status;
- $('next').disabled=idx>=frames.length-1;
+function show(key){
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
+ document.getElementById('content').innerHTML=sectionHTML(key);initLab(key);
 }
-function reset(){
- frames=[];idx=0;
- $('stageTitle').textContent='Siap memulai';$('stageText').textContent='Tekan Mulai simulasi untuk melihat proses penyelesaian kasus.';
- $('tree').innerHTML='<div class="node">Masalah di perusahaan</div><div class="arrow">↓</div><div class="node">Langkah algoritma</div>';
- $('status').textContent='Status: menunggu simulasi.';$('next').disabled=true;
-}
-function updateCase(){
- const warehouse=$('caseStudy').value==='warehouse';
- $('caseInfo').innerHTML=warehouse?
- '<span class="pill">DECREASE-AND-CONQUER · BINARY SEARCH</span><h3>Kasus: mencari spare part di gudang</h3><p class="muted">Teknisi meminta bearing berkode BR-2048. Petugas gudang memiliki daftar kode barang yang sudah diurutkan dan harus menemukan kode tersebut dengan cepat.</p><p><b>Tujuan:</b> menemukan kode barang dan mengetahui lokasi penyimpanannya.</p>':
- '<span class="pill">DIVIDE-AND-CONQUER · MERGE SORT</span><h3>Kasus: mengurutkan pesanan e-commerce</h3><p class="muted">Tim operasional memiliki daftar waktu pesanan yang belum berurutan. Mereka perlu menyusunnya dari waktu paling awal untuk memantau antrean dan membuat laporan.</p><p><b>Tujuan:</b> mengurutkan seluruh waktu pesanan agar mudah diproses.</p>';
- reset();
-}
-$('start').onclick=()=>{frames=[];idx=0;if($('caseStudy').value==='warehouse')buildWarehouse();else buildOrders();render()};
-$('next').onclick=()=>{if(idx<frames.length-1){idx++;render()}};
-$('reset').onclick=reset;
-$('caseStudy').onchange=updateCase;
-updateCase();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+show('divide');
 </script></body></html>
