@@ -1,50 +1,30 @@
-# Decrease-and-Conquer & Divide-and-Conquer
+# Strategi Desain Algoritma
 
-Website pembelajaran interaktif tentang dua strategi desain algoritma dengan penjelasan singkat dan simulasi studi kasus dunia kerja.
+Website pembelajaran interaktif berbahasa Indonesia. Materi dibuka melalui tombol menu, sehingga pengunjung dapat berpindah bagian tanpa harus menggulir halaman panjang.
 
-## Materi singkat
-- **Decrease-and-Conquer:** menyelesaikan satu masalah yang lebih kecil, lalu melanjutkan dari hasilnya.
-- **Divide-and-Conquer:** membagi masalah menjadi beberapa bagian, menyelesaikan setiap bagian, lalu menggabungkan hasilnya.
-- **Rekursi:** fungsi menyelesaikan masalah dengan memanggil dirinya sendiri pada masalah yang lebih kecil.
-- **Base case:** kondisi berhenti dalam rekursi.
+## Materi dan studi kasus Lab Animasi
 
-## Lab animasi: pilih studi kasus dunia kerja
+1. **Divide and Conquer** — rekap penjualan delapan cabang: data dibagi, subtotal dihitung, lalu digabungkan.
+2. **Decrease and Conquer** — petugas gudang mencari kode spare part BR-2048 menggunakan Binary Search.
+3. **Merge Sort** — tim e-commerce mengurutkan waktu pesanan.
+4. **Convex Hull** — perusahaan menentukan batas pagar terluar area fasilitas gudang berdasarkan titik lokasi.
+5. **Closest Pair** — tim maintenance mencari dua mesin yang lokasinya paling berdekatan.
+6. **Algoritma Euclid** — tim instalasi memotong kabel 84 meter dan 60 meter menjadi bagian sama panjang terbesar tanpa sisa.
 
-### 1. Gudang manufaktur — mencari spare part
-Teknisi meminta kode barang BR-2048. Petugas gudang mencari kode tersebut pada daftar SKU yang sudah diurutkan. Simulasi menggunakan **Binary Search**: periksa kode tengah, lalu lanjutkan hanya ke bagian kiri atau kanan yang masih mungkin berisi target.
+Setiap bagian memiliki penjelasan singkat, contoh kasus dunia kerja, pseudocode sederhana, kompleksitas, dan Lab Animasi dengan tombol **Mulai Simulasi**, **Langkah Berikutnya**, dan **Ulangi**.
 
-- Strategi: Decrease-and-Conquer.
-- Manfaat: membantu menemukan kode dan informasi lokasi stok dengan lebih sedikit perbandingan.
-- Syarat: data harus sudah terurut.
+> Data nama, angka penjualan, kode spare part, posisi mesin, stok, dan waktu pesanan pada simulasi merupakan data ilustrasi untuk pembelajaran, bukan data perusahaan sungguhan.
 
-### 2. E-commerce — mengurutkan pesanan
-Tim operasional perlu mengurutkan waktu pesanan agar dapat memantau antrean dan membuat laporan. Simulasi menggunakan **Merge Sort**: bagi daftar menjadi dua, pecah sampai bagian kecil, lalu gabungkan kembali dalam urutan waktu.
-
-- Strategi: Divide-and-Conquer.
-- Manfaat: membantu mengurutkan kumpulan transaksi secara efisien.
-
-**Catatan:** nama barang, kode SKU, stok, dan waktu pesanan pada simulasi merupakan data ilustrasi untuk pembelajaran, bukan data perusahaan sungguhan.
-
-## Cara menggunakan lab
-1. Pilih salah satu studi kasus pada dropdown.
-2. Baca masalah dan tujuan pekerjaan.
-3. Klik **Mulai simulasi**.
-4. Klik **Langkah berikutnya** untuk melihat proses algoritma.
-5. Klik **Ulangi** untuk memulai kembali atau pilih studi kasus lain.
-
-## Perbandingan
-| Aspek | Decrease-and-Conquer | Divide-and-Conquer |
-|---|---|---|
-| Contoh kerja | Mencari spare part | Mengurutkan pesanan |
-| Algoritma | Binary Search | Merge Sort |
-| Cara kerja | Meneruskan satu bagian pencarian | Membagi dan menggabungkan data |
-| Kompleksitas | O(log n) | O(n log n) |
+## Cara menggunakan
+1. Buka website.
+2. Pilih tombol materi di bagian atas.
+3. Baca penjelasan dan studi kasus.
+4. Pada Lab Animasi, klik **Mulai Simulasi**.
+5. Klik **Langkah Berikutnya** untuk mengikuti proses.
+6. Klik **Ulangi** untuk memulai dari awal.
 
 ## Teknologi
-HTML, CSS, dan JavaScript. Tidak memerlukan backend atau instalasi dependency.
+HTML, CSS, dan JavaScript. Tidak membutuhkan backend atau instalasi dependency.
 
 ## GitHub Pages
-1. Buka **Settings → Pages**.
-2. Pada **Build and deployment**, pilih **Deploy from a branch**.
-3. Pilih branch `main` dan folder `/(root)`, lalu klik **Save**.
-4. Tunggu deployment selesai dan buka URL yang ditampilkan GitHub Pages.
+Buka **Settings → Pages**, pilih **Deploy from a branch**, pilih branch `main` dan folder `/(root)`, lalu klik **Save**. Tunggu deployment selesai.
