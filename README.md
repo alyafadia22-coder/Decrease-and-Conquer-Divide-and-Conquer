@@ -3,57 +3,61 @@
 Media pembelajaran interaktif berbahasa Indonesia tentang **Strategi Desain Algoritma Berbasis Pengurangan dan Pemecahan Masalah secara Rekursif**.
 
 ## Tujuan pembelajaran
-Setelah mempelajari materi ini, pembaca diharapkan dapat:
 - Menjelaskan strategi desain algoritma.
 - Membedakan Decrease-and-Conquer dan Divide-and-Conquer.
 - Mengidentifikasi base case dan recursive case.
-- Mengikuti proses Binary Search, faktorial, dan Merge Sort.
-- Memahami ide dasar kompleksitas waktu Big-O.
-- Memilih strategi berdasarkan karakteristik masalah.
+- Memahami Binary Search, faktorial, dan Merge Sort.
+- Menganalisis kompleksitas waktu Big-O.
+- Menghubungkan strategi algoritma dengan kebutuhan dunia kerja.
 
-## 1. Decrease-and-Conquer
-Menyelesaikan satu submasalah yang lebih kecil, kemudian menggunakan hasilnya untuk menyelesaikan masalah awal.
+## Studi kasus dunia kerja
 
-Tiga bentuk pengurangan:
-- **Decrease by a constant:** n menjadi n−1, contoh faktorial rekursif.
-- **Decrease by a constant factor:** n menjadi n/2, contoh Binary Search.
-- **Variable-size decrease:** ukuran berkurang dengan jumlah berubah, contoh algoritma Euclid untuk FPB.
+### 1. Decrease-and-Conquer: pencarian spare part di gudang
+**Situasi:** Perusahaan manufaktur menyimpan ribuan suku cadang. Petugas perlu menemukan SKU tertentu, misalnya BR-2048, untuk memenuhi permintaan teknisi.
 
-### Contoh kasus
-Mencari nama siswa dalam daftar yang sudah diurutkan. Periksa elemen tengah. Jika nama target berada setelahnya, lanjutkan ke bagian kanan; jika sebelum, lanjutkan ke bagian kiri. Ulangi sampai ditemukan atau rentang kosong.
+**Penerapan:** Daftar SKU disimpan dalam urutan terurut. Binary Search memeriksa elemen tengah, lalu meneruskan pencarian hanya pada bagian kiri atau kanan yang mungkin berisi kode target. Proses berhenti saat kode ditemukan atau rentang pencarian kosong.
 
-### Contoh faktorial
-4! = 4 × 3! = 4 × 3 × 2! = 4 × 3 × 2 × 1 = 24. Setiap langkah meneruskan satu masalah lebih kecil sampai base case 1! = 1.
+**Manfaat:** Mengurangi jumlah perbandingan dan membantu petugas menemukan lokasi serta stok barang lebih cepat. Binary Search membutuhkan data terurut dan akses indeks yang sesuai.
 
-## 2. Divide-and-Conquer
+**Contoh data simulasi:**
+`[AA-100, AB-220, BC-310, BR-2048, CD-410, DE-500, EF-610, FG-720]`
+
+### 2. Divide-and-Conquer: pengurutan transaksi e-commerce
+**Situasi:** Tim operasional perlu mengurutkan ribuan transaksi pesanan harian berdasarkan timestamp untuk laporan dan pemantauan antrean.
+
+**Penerapan:** Merge Sort membagi daftar menjadi dua bagian, membagi kembali sampai setiap bagian berisi satu transaksi, lalu menggabungkan bagian-bagian tersebut dalam urutan waktu.
+
+**Manfaat:** Membantu menyusun data transaksi secara efisien dengan kompleksitas O(n log n). Timestamp perlu konsisten, termasuk zona waktu; nomor pesanan dapat menjadi kunci urutan kedua jika waktunya sama.
+
+> Kedua studi kasus adalah skenario ilustratif yang realistis untuk pembelajaran, bukan klaim data dari perusahaan tertentu.
+
+## Ringkasan konsep
+### Decrease-and-Conquer
+Menyelesaikan satu submasalah yang lebih kecil, lalu menggunakan hasilnya untuk menyelesaikan masalah awal.
+- Decrease by a constant: n menjadi n−1, contoh faktorial.
+- Decrease by a constant factor: n menjadi n/2, contoh Binary Search.
+- Variable-size decrease: ukuran berkurang dengan jumlah yang berubah, contoh algoritma Euclid untuk FPB.
+
+### Divide-and-Conquer
 Membagi masalah menjadi dua atau lebih submasalah, menyelesaikan masing-masing, lalu menggabungkan hasilnya.
+1. Divide: membagi masalah.
+2. Conquer: menyelesaikan setiap bagian.
+3. Combine: menggabungkan hasil.
 
-Tiga tahap:
-1. **Divide:** membagi masalah menjadi bagian lebih kecil.
-2. **Conquer:** menyelesaikan setiap bagian secara rekursif.
-3. **Combine:** menggabungkan hasil menjadi jawaban lengkap.
+### Rekursi
+- Base case: kondisi berhenti yang dapat diselesaikan langsung.
+- Recursive case: langkah yang memanggil fungsi yang sama dengan masalah lebih kecil.
+- Setiap pemanggilan harus bergerak menuju base case.
 
-### Contoh kasus
-Merge Sort mengurutkan [8, 3, 6, 2]:
-- Bagi menjadi [8, 3] dan [6, 2].
-- Bagi lagi sampai [8], [3], [6], [2].
-- Gabungkan menjadi [3, 8] dan [2, 6].
-- Gabungkan akhir menjadi [2, 3, 6, 8].
-
-## 3. Rekursi
-- **Base case:** kondisi berhenti yang dapat diselesaikan langsung.
-- **Recursive case:** langkah yang memanggil fungsi yang sama dengan masalah lebih kecil.
-- Setiap pemanggilan harus bergerak menuju base case agar tidak terjadi rekursi tanpa akhir.
-
-## 4. Perbandingan strategi
+## Perbandingan
 | Aspek | Decrease-and-Conquer | Divide-and-Conquer |
 |---|---|---|
 | Submasalah yang diteruskan | Satu | Dua atau lebih |
-| Pola | Mengurangi ukuran | Membagi menjadi beberapa bagian |
-| Penyelesaian | Hasil satu submasalah membantu jawaban awal | Hasil bagian-bagian digabungkan |
-| Contoh | Binary Search, faktorial | Merge Sort, Quick Sort |
+| Contoh kerja | Pencarian SKU gudang | Pengurutan transaksi |
+| Algoritma | Binary Search | Merge Sort |
+| Kompleksitas | O(log n) untuk Binary Search | O(n log n) untuk Merge Sort |
 
-## 5. Kompleksitas waktu umum
+## Kompleksitas waktu umum
 | Algoritma | Strategi | Kompleksitas |
 |---|---|---|
 | Binary Search | Decrease-and-Conquer | O(log n) |
@@ -63,7 +67,7 @@ Merge Sort mengurutkan [8, 3, 6, 2]:
 
 Big-O menggambarkan pertumbuhan jumlah operasi saat input bertambah, bukan waktu detik yang pasti.
 
-## 6. Cara mencoba animasi
+## Cara mencoba animasi
 1. Buka `index.html` melalui browser atau GitHub Pages.
 2. Pilih Binary Search, Faktorial, atau Merge Sort.
 3. Tentukan jumlah data/nilai input.
