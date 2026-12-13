@@ -94,7 +94,7 @@ function initLab(key){
  const $=id=>document.getElementById(id);
  function reset(){$('stageTitle').textContent='Siap memulai';$('stageText').textContent='Jalankan simulasi untuk melihat proses studi kasus.';$('visual').innerHTML='<div class="node">Masalah di tempat kerja</div><div class="arrow">↓</div><div class="node">Proses algoritma</div>';$('status').textContent='Status: menunggu simulasi.';$('next').disabled=true}
  function render(){let x=frames[index];$('stageTitle').textContent=x.a;$('stageText').textContent=x.b;$('visual').innerHTML=x.c;$('status').textContent='Langkah '+(index+1)+' dari '+frames.length+'.';$('next').disabled=index>=frames.length-1}
- $('start').onclick=()=>{frames=framesFor(key);index=0;render()};
+ $('start').onclick=()=>{const frameKey=key==='decrease'?'warehouse':key==='merge'?'orders':key;frames=framesFor(frameKey);index=0;if(!frames.length){$('stageTitle').textContent='Simulasi belum tersedia';$('stageText').textContent='Belum ada langkah animasi untuk bagian ini.';$('status').textContent='Status: tidak ada data simulasi.';$('next').disabled=true;return}render()};
  $('next').onclick=()=>{if(index<frames.length-1){index++;render()}};
  $('reset').onclick=reset;reset();
 }
